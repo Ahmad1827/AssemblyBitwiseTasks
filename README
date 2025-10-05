@@ -1,0 +1,85 @@
+AHMAD ARNAOUTE 314CD
+README TEMA 2 PCLP2
+
+Task 1:
+    -parcurgem arrayul printr-un "for"
+    -daca elementul este impar (facem un and intre element si 1 (0001 in hex)), atunci
+    trecem la urm element si nu il adaugam pe cel impar in arrayul dest.
+    -verificam daca eax este 0 (facem un and intre el si el, singura metoda prin care
+    aceasta op poate fi zero este daca eax nu are un 1 in reprezantarea sa in biti,
+    deci daca eax = 0). Daca este 0 atunci skip.
+    -punem ecx in array temporar pt ca avem nevoie de inca un registru
+    -ecx devine eax-1
+    -DAca eax & eax-1  = 0  atunci eax este putere a lui 2 (exemplu eax = 8
+    1000 & 0111 = 0) si dam skip.
+    -Daca nu dam skip pana acm atunci adaugam  elementul in arrayul dest
+    -edx-ul pe parcurs devine lengthul arrayului dest deci la finalul parcurgerii
+    pointerul la dest length devine edxul pe parcurs.
+Task 2:
+    Subtask 1:
+        -Ne declaram structurile ca in lab
+        -Initializam offseturile pt fiecare variabila din struct
+        -Parcurgem toate eventurile
+        -Verificam daca fiecare element respecta conditiile date
+        -Pt zilele lunii avem 3 labeluri pt cele 3 tipuri de luni (28, 30 sau 31 de zile)
+        -daca nu respecta vreo conditie atunci campul valid din events ia val 0, altfel
+        e 1.
+        -Folosim movzx pt a copia doar elementul de care avem nevoie in momentul acela
+        si in restul registrului o sa avem 0.
+        -Alegerea offseturilor le am descris in comentarii
+    Subtask 2:
+        -Pt sortare am ales sa folosesc un fel de bubblesort implementat in assembly
+        -Am sortat pe baza criteriilor din cerinta
+        -Din lipsa de registre pt a verifica si a interschimba numele am folosit 
+        compararea directa/schimbarea directa pe cate 4 biti pt fiecare 32 de biti
+        -In rest foloses al/dl, ax/dx pt a lua doar cati biti am nevoie dintr un camp
+        (year avea 2, restul avea 1 byte, in afara de nume).
+Task 3:
+    -Am parcurs arrayul sursa si pt fiecare parcurgere luam primii 3 bytes, ii prelucram
+    prin operatii pe biti (shiftari, oruri, anduri) pt a ii grupa in variabila eax
+    -Dupa ce avem in eax bytesi ii punem 6 cate 6 (de 4 ori), in edx in format numeric,
+    ii transformam in litere folosind alphabet (daca avem nr 4 atunci pozitia aceea din arrayul
+    dat "alphabet" o sa aibe valoarea 'D' ... etc pt fiecare litera)
+    -Dupa ce transformam primii 4 biti in litera ii adaugam in arrayul dest.
+    -Repetam pt fiecare grupare de 6 biti din eax
+    -Folosim o masca (63 care are valori de 1 pe primii 6 biti si 0 in rest), pt a ramane
+    doar cu cei 6 biti cu care lucram la momentul acela in algoritm.
+Task 4:
+    -Subtask 1:
+        -Parcurgem prin 2 foruri linia data pt a verifica toate numerele intre ele.
+        -Pt fiecare nr verific daca acesta este valid (intre 1-9)
+        -Pt a scoate corect numarul din array folosim 2 indexi
+        -Primul este linia si al doilea este coloana (coloana incrementandu se pt a se
+        verifica toata linia)
+        -indexul linie se inmulteste cu *9 pt a ne duce la linia dorita in array si putem
+        trece prin linie crescand coloana de la 0-8
+        -Facem practic 2 foruri  unu incepe de la 0 pana la 8 si celalalt de la i + 1 la 8
+        in care verificam primul element cu cele din dreapta sa, al doilea cu cele din dr sa
+        etc pt a verifica toate  elementele intre ele.
+        -Daca 2 elemente sunt egale sau daca un element este invalid (nu e intre 1-9) atunci
+        iesim din ambele foruri si il facem pe eax 2
+        -Daca nu se intampla niciodata asta atunci o sa parcurgem ambele foruri in intregime
+        si la final il facem pe eax 1 si se termina problema.
+    -Subtask 2:
+        -La fel ca subtask 1, singura diferenta este ca in loc sa incrementam indexul de coloana
+        ,cel care nu se inmultea cu 9 ci doar se aduna la final, incrementam indexul de linie,
+        cel care se inmulteste cu 9.
+        -Acum teoretic verificam elemntul curent cu cele de sub el, urm elem (cel de sub primul),
+        cu cele de sub el si tot asa.
+    -Subtask 3:
+        -Ne imaginam ca fiecare box are elementele numerotate de la 1-9 primul fiind
+        cel din stanga sus si  ultimul  cel din dreapta jos (parcurs de la stanga la dreapta
+        si de sus in jos).
+        -Initializam linia si coloana primului elem folosind logica de mai sus si folosindu ne
+        de numerotarea boxurilor din cerinta
+        -Vreau sa verific toate elementele din box incepand cu primul pe care il compar cu restul
+        de 8 elemente, mergand mai apoi la al doilea si din nou il compar cu restul de 8, si tot
+        asa pt toate elementele din box.
+        -Folosesc edi pt a indexa la ce element curent sunt
+        -Folosesc 8 labeluri pt a initializa elementul curent in functie de cat este edi.
+        -Nu are sens sa il verific si pe ultimul cu celelalte  pt ca atunci cand se ajunge
+        la ultimul element el este, din pasii trecuti, verificat cu celelalte.
+        -FOlosim edi-ul si pt a ne asigura ca nu comparam 2 elemente de pe aceeasi poz
+        -Daca pe parcurs gasesc elemente invalide sau 2 elemente care sunt egale, atunci
+        ies din for si eax ia valoarea 2, altfel dupa ce parcurgem tot forul(teoretic),
+        se va pune val 1 in eax si se termina programul. 
